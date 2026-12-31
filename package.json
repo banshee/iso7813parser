@@ -47,7 +47,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "chevrotain": "^13.2.0"
+    "chevrotain": "^13.0.0"
   },
   "devDependencies": {
     "@types/node": "^24",

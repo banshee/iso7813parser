@@ -39,8 +39,38 @@ jobs:
       - name: Build package
         run: pnpm build
 
+  test-chevrotain-compat:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        chevrotain-version: ['13.0.0']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install chevrotain ${{ matrix.chevrotain-version }}
+        run: pnpm add --save-exact "chevrotain@${{ matrix.chevrotain-version }}"
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build package
+        run: pnpm build
+
   publish:
-    needs: test
+    needs: [test, test-chevrotain-compat]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     permissions:
