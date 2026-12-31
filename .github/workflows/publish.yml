@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         node-version: [22, 24, 26]
@@ -40,7 +40,7 @@ jobs:
         run: pnpm build
 
   test-chevrotain-compat:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         chevrotain-version: ['13.0.0']
@@ -72,7 +72,7 @@ jobs:
   publish:
     needs: [test, test-chevrotain-compat]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       id-token: write
       contents: write
